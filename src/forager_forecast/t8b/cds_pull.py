@@ -17,7 +17,9 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 
-FORECAST_DATA = Path("/run/media/zynergy-labs/forager-storage/forecast-data")
+from forager_forecast.drive import DRIVE
+
+FORECAST_DATA = DRIVE
 OUT = FORECAST_DATA / "t8b" / "era5land"
 DATASET = "derived-era5-land-daily-statistics"
 VARIABLES = [
