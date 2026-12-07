@@ -20,7 +20,10 @@ say "start: A at $(git -C "$A" rev-parse --short HEAD), B at $(git -C "$B" rev-p
 cd "$A" && "$A/.venv/bin/python" -I scripts/t6b_pulls.py; code=$?
 say "Part A exit $code"
 if [ "$code" -ne 0 ]; then say "queue stopped after Part A"; exit "$code"; fi
-cd "$B" && "$B/.venv/bin/python" -I scripts/t8b_era5land_pull.py; code=$?
-say "Part B (ERA5-Land) exit $code"
+# ERA5-Land by the hourly route since 2026-12-07 (owner): the daily-statistics route's queue left
+# jobs accepted and unstarted for hours. Part A is skipped when every file verifies, so rerunning
+# the whole queue is safe.
+cd "$B" && "$B/.venv/bin/python" -I scripts/t8b_era5land_hourly_pull.py --workers 2; code=$?
+say "Part B (ERA5-Land, hourly route) exit $code"
 say "queue end: exit $code"
 exit "$code"
