@@ -14,10 +14,12 @@ also holds ``rollback/`` from the map work, which isn't ours: nothing here write
 import os
 from pathlib import Path
 
-# 2026-12-06: the laptop was reinstalled (user brandon) and forager-storage is gone. The 57.6 GB
-# stick labelled forecast-data (UUID e4918208-9d78-4126-aa96-728ebf200edc) holds the store again;
-# its forecast-data/ folder keeps the layout above. FORECAST_DRIVE names another folder.
-DEFAULT_DRIVE = Path("/run/media/brandon/forecast-data/forecast-data")
+# 2026-12-06: the laptop was reinstalled (user brandon) and forager-storage is gone. The store
+# is the forecast-data/ folder on the 231 GB drive labelled forecast-data-b6 (ext4, UUID
+# 0a434cd3-b129-4b92-9387-5972e397489c), which also keeps the 2026-12-04 laptop backup at its
+# root: nothing here writes outside DRIVE. The layout below DRIVE is as above. FORECAST_DRIVE
+# names another folder.
+DEFAULT_DRIVE = Path("/run/media/brandon/forecast-data-b6/forecast-data")
 
 
 def resolve() -> Path:

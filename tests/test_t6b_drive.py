@@ -18,12 +18,13 @@ SETTING = ROOT / "src" / "forager_forecast" / "drive.py"
 SCRIPTS = ("t6b_run", "t6b_fetch_sources", "t6b_fetch_scanfi_layers", "pnw_build", "pnw_checks")
 
 
-def test_the_setting_defaults_to_the_forecast_folder_on_the_stick():
-    """After the 2026-12-05 reinstall the user is brandon and forager-storage is gone; the
-    57.6 GB stick labelled forecast-data (UUID e4918208...) holds the store again."""
+def test_the_setting_defaults_to_the_forecast_folder_on_the_b6_drive():
+    """After the 2026-12-05 reinstall the user is brandon and forager-storage is gone. The
+    231 GB drive that held the 2026-12-04 backup was reformatted ext4, label forecast-data-b6
+    (UUID 0a434cd3...), on the owner's word; the backup is kept at its root."""
     from forager_forecast.drive import DEFAULT_DRIVE
 
-    assert DEFAULT_DRIVE == Path("/run/media/brandon/forecast-data/forecast-data")
+    assert DEFAULT_DRIVE == Path("/run/media/brandon/forecast-data-b6/forecast-data")
 
 
 def test_the_environment_overrides_the_default(monkeypatch):
