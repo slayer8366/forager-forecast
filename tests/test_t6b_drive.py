@@ -18,10 +18,29 @@ SETTING = ROOT / "src" / "forager_forecast" / "drive.py"
 SCRIPTS = ("t6b_run", "t6b_fetch_sources", "t6b_fetch_scanfi_layers", "pnw_build", "pnw_checks")
 
 
-def test_the_setting_is_the_forecast_folder_on_the_new_drive():
-    from forager_forecast.drive import DRIVE
+def test_the_setting_defaults_to_the_forecast_folder_on_the_stick():
+    """After the 2026-12-05 reinstall the user is brandon and forager-storage is gone; the
+    57.6 GB stick labelled forecast-data (UUID e4918208...) holds the store again."""
+    from forager_forecast.drive import DEFAULT_DRIVE
 
-    assert DRIVE == Path("/run/media/zynergy-labs/forager-storage/forecast-data")
+    assert DEFAULT_DRIVE == Path("/run/media/brandon/forecast-data/forecast-data")
+
+
+def test_the_environment_overrides_the_default(monkeypatch):
+    import forager_forecast.drive as drive
+
+    monkeypatch.setenv("FORECAST_DRIVE", "/somewhere/else/forecast-data")
+    assert drive.resolve() == Path("/somewhere/else/forecast-data")
+    monkeypatch.delenv("FORECAST_DRIVE")
+    assert drive.resolve() == drive.DEFAULT_DRIVE
+
+
+def test_the_manifest_copy_goes_to_the_restored_home_folder():
+    path = ROOT / "scripts" / "t6b_run.py"
+    spec = importlib.util.spec_from_file_location("t6b_run_copy_check", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.MANIFEST_COPY_DIR == Path.home() / "Zynergy" / "forecast-data" / "t6b"
 
 
 def test_no_code_that_runs_names_the_old_drive_or_any_mount_but_the_setting():

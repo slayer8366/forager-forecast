@@ -11,6 +11,19 @@ also holds ``rollback/`` from the map work, which isn't ours: nothing here write
 2026-10-25-t6b-rebuild-check, item 1).
 """
 
+import os
 from pathlib import Path
 
-DRIVE = Path("/run/media/zynergy-labs/forager-storage/forecast-data")
+# 2026-12-06: the laptop was reinstalled (user brandon) and forager-storage is gone. The 57.6 GB
+# stick labelled forecast-data (UUID e4918208-9d78-4126-aa96-728ebf200edc) holds the store again;
+# its forecast-data/ folder keeps the layout above. FORECAST_DRIVE names another folder.
+DEFAULT_DRIVE = Path("/run/media/brandon/forecast-data/forecast-data")
+
+
+def resolve() -> Path:
+    """The store's folder: FORECAST_DRIVE if set, else DEFAULT_DRIVE."""
+    value = os.environ.get("FORECAST_DRIVE")
+    return Path(value) if value else DEFAULT_DRIVE
+
+
+DRIVE = resolve()

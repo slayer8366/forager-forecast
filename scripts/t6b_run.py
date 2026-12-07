@@ -15,7 +15,7 @@ Usage (repository root):
   the current layout; a file of an older layout is moved aside, kept, just before its unit is
   rebuilt, into ``superseded/<UTC stamp>-trees/`` (trees only: never soil, SCANFI layer tiles or
   the manifest). No tree unit starts without free space for it (as the SCANFI stage checks).
-- At the end the manifest is gzipped to /mnt/work/Zynergy/forecast-data/t6b/, outside every
+- At the end the manifest is gzipped to ~/Zynergy/forecast-data/t6b/, outside every
   repository, and a summary of it (sha256, size, lines, units by layer and status) and this
   section's summary go to docs/audits/2026-10-07-t6b-run/, committed and pushed. The committed
   manifest.jsonl.gz is frozen at bf9c315 (dispatch 2026-10-19-t6b-progress-save). A failed commit
@@ -100,7 +100,7 @@ PAUSE = T6B / "PAUSE"
 EVIDENCE = REPO / "docs" / "audits" / "2026-10-07-t6b-run"
 # The gzipped manifest, outside every repository, replaced each section (dispatch
 # 2026-10-19-t6b-progress-save). Git keeps its summary, whose sha256 verifies this copy.
-MANIFEST_COPY_DIR = Path("/mnt/work/Zynergy/forecast-data/t6b")
+MANIFEST_COPY_DIR = Path.home() / "Zynergy" / "forecast-data" / "t6b"
 TREE_N, SOIL_N, SUPER = 256, 2048, 4
 SCANFI_WHOLE = T6B / "scanfi_whole"
 SCANFI_LAYER_TILES = T6B / "scanfi_layers"
