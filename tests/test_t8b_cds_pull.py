@@ -211,3 +211,29 @@ def test_a_pause_stops_before_any_request(tmp_path):
         cp.pull_month(s, opener_for(s), 2015, 1, tmp_path, tmp_path, log=lambda m: None,
                       sleep=lambda x: None, free_bytes=lambda _: 100 * GIB)  # fmt: skip
     assert s.submitted == []
+
+
+def test_a_stated_md5_without_its_leading_zero_still_matches(tmp_path):
+    """2026-12-08: the store stated era5land-2017-01's MD5 as 31 hex digits, the file's own
+    0ea0eab8... without its leading zero; the queue stopped on a false mismatch."""
+    import hashlib
+    import io
+
+    payload = b"x" * 16
+    while not hashlib.md5(payload).hexdigest().startswith("0"):
+        payload += b"y"
+    full = hashlib.md5(payload).hexdigest()
+    stated = full.lstrip("0")
+    dest = tmp_path / "f.nc"
+    got = cp.download_checked(lambda href: io.BytesIO(payload), "h", dest, len(payload), stated,
+                              lambda still: None)  # fmt: skip
+    assert got["md5"] == full and dest.is_file()
+
+
+def test_a_genuinely_different_short_md5_still_stops(tmp_path):
+    import io
+
+    payload = b"abc"
+    with pytest.raises(cp.ChecksumMismatch):
+        cp.download_checked(lambda href: io.BytesIO(payload), "h", tmp_path / "f.nc",
+                            len(payload), "1234", lambda still: None)  # fmt: skip

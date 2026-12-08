@@ -160,7 +160,18 @@ def _hash_file(path: Path, name: str) -> str:
     return h.hexdigest()
 
 
+def normal_md5(stated: str) -> str:
+    """The store's stated MD5 as 32 hex digits. It can drop leading zeros (2026-12-08: 31 digits
+    for era5land-2017-01, the file's own 0ea0eab8... without its 0), as if printed as a number.
+    Only zeros are restored; any other difference still fails the comparison."""
+    text = str(stated).strip().lower()
+    if 0 < len(text) < 32 and all(c in "0123456789abcdef" for c in text):
+        return text.zfill(32)
+    return text
+
+
 def download_checked(opener, href: str, dest: Path, size: int, md5: str, should_stop) -> dict:
+    md5 = normal_md5(md5)
     dest = Path(dest)
     part = dest.with_name(dest.name + ".part")
     part.unlink(missing_ok=True)
@@ -211,7 +222,7 @@ def pull_month(api, opener, year: int, month: int, out: Path, root: Path, log, s
             job, adopted = submit_or_adopt(api, request)
             log(f"{name}: job {job} ({'adopted' if adopted else 'submitted'}), attempt {n}")
             asset = wait_for_asset(api, job, sleep)
-            size, md5 = int(asset["file:size"]), str(asset["file:checksum"])
+            size, md5 = int(asset["file:size"]), normal_md5(asset["file:checksum"])
             reason = stop_reason(root, size, free_bytes)
             if reason:
                 raise QueueStop(f"before downloading {name}: {reason}")

@@ -212,7 +212,7 @@ def pull_month_hourly(
             how = "adopted" if adopted else "submitted"
             log(f"{base} ({kind}): job {job} ({how}), attempt {n}")
             asset = cp.wait_for_asset(api, job, sleep)
-            size, md5 = int(asset["file:size"]), str(asset["file:checksum"])
+            size, md5 = int(asset["file:size"]), cp.normal_md5(asset["file:checksum"])
             reason = cp.stop_reason(root, size, free_bytes)
             if reason:
                 raise cp.QueueStop(f"before downloading {base}: {reason}")
