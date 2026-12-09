@@ -159,6 +159,27 @@ def compare_routes(derived_zip: Path, daily_h5: Path) -> dict:
     return result
 
 
+# 2026-12-08: the store answered 500 and 503 for about half an hour and three attempts a minute or
+# two apart stopped the queue for 15 hours. A server error, a timeout or a name-resolution failure
+# is now waited out, 5 minutes doubling to 30, up to 6 hours in all per month, without using up an
+# attempt; past that the queue stops, as the dispatch's "network errors after the retries" says.
+TRANSIENT_PAUSE = 300
+TRANSIENT_PAUSE_MAX = 1800
+TRANSIENT_WAIT = 6 * 3600
+
+
+def is_transient(err: BaseException) -> bool:
+    """A store outage or a network failure, as opposed to a refused or failed job."""
+    if isinstance(err, cp.JobFailed):
+        return False
+    import re
+    import urllib.error
+
+    if isinstance(err, TimeoutError | urllib.error.URLError | ConnectionError):
+        return True
+    return bool(re.match(r"HTTP 5\d\d\b", str(err)))
+
+
 def submit_or_adopt(api, request: dict) -> tuple[str, bool]:
     for job in api.jobs():
         if job.get("processID") != HOURLY_DATASET:
@@ -204,7 +225,9 @@ def pull_month_hourly(
         raise cp.QueueStop(f"before {base}: {reason}")
     request = hourly_request(year, month)
     errors = []
-    for n in range(1, attempts + 1):
+    n, waited, pause = 0, 0, TRANSIENT_PAUSE
+    while n < attempts:
+        n += 1
         requested_at = datetime.now(UTC).isoformat(timespec="seconds")
         t0 = time.monotonic()
         try:
@@ -227,6 +250,16 @@ def pull_month_hourly(
         except cp.QueueStop:
             raise
         except (cp.JobFailed, OSError) as err:
+            if is_transient(err):
+                if waited >= TRANSIENT_WAIT:
+                    raise cp.QueueStop(f"{base} ({kind}): store or network outage longer than "
+                                       f"{TRANSIENT_WAIT} s: {err!r}") from err  # fmt: skip
+                log(f"{base} ({kind}): store or network unavailable ({err!r}); waiting {pause} s")
+                sleep(pause)
+                waited += pause
+                pause = min(pause * 2, TRANSIENT_PAUSE_MAX)
+                n -= 1  # an outage does not use up an attempt
+                continue
             errors.append(repr(err))
             log(f"{base} ({kind}): attempt {n} failed: {err!r}")
             if n < attempts:

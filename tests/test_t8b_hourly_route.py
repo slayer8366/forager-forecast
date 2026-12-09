@@ -274,3 +274,54 @@ def test_the_recheck_pulls_a_delivered_month_again_under_its_own_name(tmp_path):
                                lambda s: None, free_bytes=lambda r: 10**12,
                                recheck=True)  # fmt: skip
     assert rec is not None and (out / "era5land-2014-10.hourly-recheck.h5").is_file()
+
+
+class OutageApi(FakeApi):
+    """Answers 500 for the first ``outages`` status calls, then succeeds."""
+
+    def __init__(self, payload, outages):
+        super().__init__(payload)
+        self.outages = outages
+
+    def status(self, job):
+        if self.outages:
+            self.outages -= 1
+            raise OSError('HTTP 500 for GET /retrieve/v1/jobs/x: {"type":"internal server error"}')
+        return "successful"
+
+
+def test_a_store_outage_is_waited_out_without_using_up_the_attempts(tmp_path):
+    """2026-12-08 12:57-13:29Z the store answered 500 and 503; three attempts a minute or two
+    apart stopped the queue for 15 hours. Server errors and name-resolution failures now wait,
+    with growing pauses, up to hr.TRANSIENT_WAIT seconds in all."""
+    hourly = tmp_path / "src.nc"
+    _hourly_nc(hourly, year=2018, month=5)
+    payload = hourly.read_bytes()
+    slept = []
+    lines, log = _log()
+    rec = hr.pull_month_hourly(OutageApi(payload, 5), _opener(payload), 2018, 5,
+                               tmp_path / "o", tmp_path, log, slept.append,
+                               free_bytes=lambda r: 10**12)  # fmt: skip
+    assert rec is not None and rec["attempts"] == 1
+    assert sum(slept) >= 5 * 60  # waited between the outage replies
+
+
+def test_an_outage_longer_than_the_wait_stops_the_queue(tmp_path):
+    hourly = tmp_path / "src.nc"
+    _hourly_nc(hourly, year=2018, month=6)
+    payload = hourly.read_bytes()
+    lines, log = _log()
+    with pytest.raises(cp.QueueStop, match="outage"):
+        hr.pull_month_hourly(OutageApi(payload, 10**6), _opener(payload), 2018, 6,
+                             tmp_path / "o", tmp_path, log, lambda s: None,
+                             free_bytes=lambda r: 10**12)  # fmt: skip
+
+
+def test_transient_errors_are_server_errors_and_network_failures_only():
+    import urllib.error
+
+    assert hr.is_transient(OSError("HTTP 503 for GET /x: unavailable"))
+    assert hr.is_transient(urllib.error.URLError(OSError(-3, "name resolution")))
+    assert hr.is_transient(TimeoutError("timed out"))
+    assert not hr.is_transient(OSError("HTTP 404 for GET /x"))
+    assert not hr.is_transient(cp.JobFailed("job x: failed"))
