@@ -1,21 +1,30 @@
 {
- "sha256": "e7b96e0e82fd46cc95da80da1208e2e3d0ae0d69a20082ef1da8b2b5fea40e40",
- "bytes": 1354219,
- "lines": 3940,
+ "sha256": "c5291a962787dcd6432d4be5e9d67ecb816bf3674848d9aa8a80ea64d3708a15",
+ "bytes": 2925341,
+ "lines": 8588,
  "lines_by_kind": {
-  "cleanup": 1,
-  "prepare": 2,
-  "section": 2,
+  "cleanup": 4,
+  "prepare": 6,
+  "section": 4,
   "stage": 2,
-  "unit": 3933
+  "unit": 8572
  },
- "units": 3933,
+ "units": 8572,
  "units_by_layer_and_status": {
   "balsamFir": {
    "ok": 2043
   },
   "blackSpruce": {
-   "ok": 1801
+   "ok": 2043
+  },
+  "broadleaf": {
+   "ok": 2043
+  },
+  "douglasFir": {
+   "ok": 2043
+  },
+  "jackPine": {
+   "ok": 311
   },
   "soil": {
    "ok": 89
