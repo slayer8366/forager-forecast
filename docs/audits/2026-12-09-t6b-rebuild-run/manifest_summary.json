@@ -1,15 +1,15 @@
 {
- "sha256": "05b14dc6b5659c77aed2afaeb2d43c2932eca56bc01c196548205efae5199e72",
- "bytes": 4507876,
- "lines": 13187,
+ "sha256": "ef8e2af8b2e89233a30f7e3a344d229ccf47376f55014a891fe4f6afa2de3803",
+ "bytes": 6125229,
+ "lines": 17865,
  "lines_by_kind": {
-  "cleanup": 6,
-  "prepare": 9,
-  "section": 6,
+  "cleanup": 8,
+  "prepare": 12,
+  "section": 8,
   "stage": 2,
-  "unit": 13164
+  "unit": 17835
  },
- "units": 13164,
+ "units": 17835,
  "units_by_layer_and_status": {
   "balsamFir": {
    "ok": 2043
@@ -30,10 +30,16 @@
    "ok": 2043
   },
   "otherConiferous": {
-   "ok": 817
+   "ok": 2043
+  },
+  "ponderosaPine": {
+   "ok": 2043
   },
   "soil": {
    "ok": 89
+  },
+  "tamarack": {
+   "ok": 1402
   }
  },
  "manifest": "/run/media/brandon/forecast-data-b6/forecast-data/t6b/manifest.jsonl",
