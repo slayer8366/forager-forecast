@@ -1,18 +1,18 @@
 {
- "sha256": "d4125bc1c135e42466ad24e6ffacd6219d460c8ca8f746d87783c23cae4af846",
- "bytes": 7724498,
- "lines": 22533,
+ "sha256": "0bcc985e28d4bffbbd65838e935dcf5dfe092c86adc71d905d0e9c91ff1e0650",
+ "bytes": 7748184,
+ "lines": 22603,
  "lines_by_kind": {
-  "cleanup": 10,
-  "prepare": 15,
-  "section": 10,
+  "cleanup": 11,
+  "prepare": 16,
+  "section": 12,
   "stage": 2,
-  "unit": 22496
+  "unit": 22562
  },
- "units": 22496,
+ "units": 22562,
  "units_by_layer_and_status": {
   "att_closure": {
-   "ok": 1977
+   "ok": 2043
   },
   "balsamFir": {
    "ok": 2043
