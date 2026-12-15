@@ -1,16 +1,19 @@
 {
- "sha256": "ef8e2af8b2e89233a30f7e3a344d229ccf47376f55014a891fe4f6afa2de3803",
- "bytes": 6125229,
- "lines": 17865,
+ "sha256": "d4125bc1c135e42466ad24e6ffacd6219d460c8ca8f746d87783c23cae4af846",
+ "bytes": 7724498,
+ "lines": 22533,
  "lines_by_kind": {
-  "cleanup": 8,
-  "prepare": 12,
-  "section": 8,
+  "cleanup": 10,
+  "prepare": 15,
+  "section": 10,
   "stage": 2,
-  "unit": 17835
+  "unit": 22496
  },
- "units": 17835,
+ "units": 22496,
  "units_by_layer_and_status": {
+  "att_closure": {
+   "ok": 1977
+  },
   "balsamFir": {
    "ok": 2043
   },
@@ -39,7 +42,10 @@
    "ok": 89
   },
   "tamarack": {
-   "ok": 1402
+   "ok": 2043
+  },
+  "whiteRedPine": {
+   "ok": 2043
   }
  },
  "manifest": "/run/media/brandon/forecast-data-b6/forecast-data/t6b/manifest.jsonl",

@@ -39,3 +39,13 @@
 2026-12-13T23:19:15-08:00 scanfi-layers: ok
 2026-12-13T23:19:15-08:00 section end: 17835 unit lines in the manifest
 2026-12-13T23:19:16-08:00 progress save: manifest 6125229 bytes, 17865 lines, sha256 ef8e2af8b2e89233a30f7e3a344d229ccf47376f55014a891fe4f6afa2de3803, copy /home/brandon/Zynergy/forecast-data/t6b/manifest.jsonl.gz
+2026-12-13T23:19:17-08:00 progress save: committed and pushed 0576a5b
+2026-12-13T23:19:18-08:00 section start, until 2026-12-14T23:17, stages mask,plots,soil,scanfi-layers, workers 2, pause file /run/media/brandon/forecast-data-b6/forecast-data/t6b/PAUSE
+2026-12-13T23:19:18-08:00 mask: ok
+2026-12-13T23:19:18-08:00 plots: ok
+2026-12-13T23:19:18-08:00 soil: 89 tiles
+2026-12-13T23:19:38-08:00 soil: {'kind': 'section', 'layer': 'soil', 'started_at': '2026-12-13T23:19:18-08:00', 'ended_at': '2026-12-13T23:19:38-08:00', 'seconds': 20.2, 'units_total': 89, 'units_done_before': 89, 'units_done_now': 0, 'units_ok': 0, 'units_deferred': 0, 'units_failed': 0, 'units_remaining': 0, 'stopped': 'all units done'}
+2026-12-13T23:19:38-08:00 scanfi-layers: 11 layers over 2043 Canadian tiles
+2026-12-14T23:17:29-08:00 scanfi-layers: ok
+2026-12-14T23:17:29-08:00 section end: 22496 unit lines in the manifest
+2026-12-14T23:17:29-08:00 progress save: manifest 7724498 bytes, 22533 lines, sha256 d4125bc1c135e42466ad24e6ffacd6219d460c8ca8f746d87783c23cae4af846, copy /home/brandon/Zynergy/forecast-data/t6b/manifest.jsonl.gz
